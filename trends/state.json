@@ -1,0 +1,73 @@
+{
+ "format": 1,
+ "updated": "2026-12-13T15:56:59+09:00",
+ "topics": {
+  "fiber_grain": {
+   "since": "2026-12-13",
+   "last": "2026-12-13",
+   "count": 9,
+   "where": [
+    "store"
+   ],
+   "kinds": [
+    "お弁当",
+    "おむすび"
+   ]
+  },
+  "vegetables": {
+   "since": "2026-12-13",
+   "last": "2026-12-13",
+   "count": 2,
+   "where": [
+    "store"
+   ],
+   "kinds": [
+    "サラダ",
+    "めん"
+   ]
+  }
+ },
+ "watch": {},
+ "sources": {
+  "sej": {
+   "ok": true,
+   "items": 40
+  },
+  "famima": {
+   "ok": true,
+   "items": 70
+  },
+  "lawson": {
+   "ok": true,
+   "items": 28
+  },
+  "natural": {
+   "ok": true,
+   "items": 16
+  },
+  "ministop": {
+   "ok": true,
+   "items": 0
+  },
+  "daily": {
+   "ok": true,
+   "items": 22
+  },
+  "maff": {
+   "ok": true,
+   "items": 19
+  },
+  "caa": {
+   "ok": true,
+   "items": 20
+  },
+  "mhlw": {
+   "ok": true,
+   "items": 81
+  },
+  "govonline": {
+   "ok": true,
+   "items": 20
+  }
+ }
+}
