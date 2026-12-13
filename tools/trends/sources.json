@@ -1,5 +1,5 @@
 {
- "_説明": "毎朝の係が読む10か所(2026-12-13 に笹田さんが決めた)。どこも robots.txt と利用の決まりで、自動で読むことを禁じていない(12/13 に確かめた)。読むのは新商品の名前と知らせの題名だけで、写さない。kind: store=コンビニの新商品 / gov=国の知らせ。how: price=値段の行の上の商品名を読む / feed=RSS の題名を読む",
+ "_説明": "毎朝の係が読む10か所(2026-12-13 に決めた)。どこも robots.txt と利用の決まりで、自動で読むことを禁じていない(12/13 に確かめた)。読むのは新商品の名前と知らせの題名だけで、写さない。kind: store=コンビニの新商品 / gov=国の知らせ。how: price=値段の行の上の商品名を読む / feed=RSS の題名を読む",
  "sources": [
   {"id": "sej", "name": "セブン-イレブン 今週の新商品", "kind": "store", "how": "price", "url": "https://www.sej.co.jp/products/a/thisweek/"},
   {"id": "famima", "name": "ファミリーマート 今週の新商品", "kind": "store", "how": "price", "url": "https://www.family.co.jp/goods/newgoods.html"},
