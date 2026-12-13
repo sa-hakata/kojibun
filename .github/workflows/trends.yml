@@ -1,0 +1,80 @@
+# こじぶんの「話題の食べもの」を毎朝作って、ページ(https://sa-hakata.github.io/kojibun/)に置く。
+#
+# ・毎朝6時(日本時間)に、コンビニの新商品の名前と国の知らせの題名だけを読む(読む所は tools/trends/sources.json の10か所)
+# ・アプリに出す文は、辞書(tools/trends/topics.json)の確かめた文だけ。店や役所の名前は出さない
+# ・作った today.json と、係の覚え書き state.json を、この置き場に残す
+# ・サポートとプライバシーポリシーのページ(index.html・privacy.html)も、いっしょにページに置き直す
+#   (ページの直しを main に送った時も、ここで置き直す)
+#
+# 2026-12-13 に置いた。
+
+name: 話題の食べもの
+
+on:
+  schedule:
+    - cron: "0 21 * * *"      # 毎朝6時(日本時間)。GitHub がこんでいると、少しおくれることがある
+  workflow_dispatch:          # 手で1回動かす時
+  push:
+    branches: [main]          # ページを直して送った時(この時は話題を作らず、置き直すだけ)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 10か所を読んで、today.json を作る
+        run: python3 -I tools/trends/trends.py --out trends
+
+      - name: 変わっていたら残す
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trends/today.json trends/state.json
+          if git diff --cached --quiet; then
+            echo "変わりなし"
+          else
+            git commit -m "話題の食べもの $(TZ=Asia/Tokyo date +%Y-%m-%d)"
+            git push
+          fi
+
+  deploy:
+    needs: make
+    if: ${{ always() && (needs.make.result == 'success' || needs.make.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read      # ページのファイルを取り出す
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: ページに置くものだけを集める
+        run: |
+          mkdir -p _site/trends
+          cp index.html privacy.html _site/
+          if [ -f trends/today.json ]; then cp trends/today.json _site/trends/; fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
