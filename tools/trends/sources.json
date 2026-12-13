@@ -1,0 +1,20 @@
+{
+ "_説明": "毎朝の係が読む10か所(2026-12-13 に笹田さんが決めた)。どこも robots.txt と利用の決まりで、自動で読むことを禁じていない(12/13 に確かめた)。読むのは新商品の名前と知らせの題名だけで、写さない。kind: store=コンビニの新商品 / gov=国の知らせ。how: price=値段の行の上の商品名を読む / feed=RSS の題名を読む",
+ "sources": [
+  {"id": "sej", "name": "セブン-イレブン 今週の新商品", "kind": "store", "how": "price", "url": "https://www.sej.co.jp/products/a/thisweek/"},
+  {"id": "famima", "name": "ファミリーマート 今週の新商品", "kind": "store", "how": "price", "url": "https://www.family.co.jp/goods/newgoods.html"},
+  {"id": "lawson", "name": "ローソン 新商品", "kind": "store", "how": "price", "url": "https://www.lawson.co.jp/recommend/new/"},
+  {"id": "natural", "name": "ナチュラルローソン 新商品", "kind": "store", "how": "price", "url": "https://natural.lawson.co.jp/recommend/new/"},
+  {"id": "ministop", "name": "ミニストップ ニュースリリース(RSS)", "kind": "store", "how": "feed", "url": "https://www.ministop.co.jp/corporate/release/news.rss"},
+  {"id": "daily", "name": "デイリーヤマザキ 新着(RSS)", "kind": "store", "how": "feed", "url": "https://www.daily-yamazaki.jp/sitemap.rss"},
+  {"id": "maff", "name": "農林水産省 新着(RSS)", "kind": "gov", "how": "feed", "url": "https://www.maff.go.jp/rss.xml"},
+  {"id": "caa", "name": "消費者庁 新着(RSS)", "kind": "gov", "how": "feed", "url": "https://www.caa.go.jp/news.rss"},
+  {"id": "mhlw", "name": "厚生労働省 新着(RSS)", "kind": "gov", "how": "feed", "url": "https://www.mhlw.go.jp/stf/news.rdf"},
+  {"id": "govonline", "name": "政府広報オンライン(RSS)", "kind": "gov", "how": "feed", "url": "https://www.gov-online.go.jp/rss/index.rdf"}
+ ],
+ "not_read": [
+  {"name": "日経トレンディ(日経クロストレンド)", "why": "有料。robots.txt で Claude などの AI が読むことを断っている"},
+  {"name": "PR TIMES", "why": "利用の決まりで、データの二次利用を禁じている"},
+  {"name": "HFNet", "why": "利用の約束で、写すことも引用もできない"}
+ ]
+}
