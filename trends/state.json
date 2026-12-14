@@ -1,11 +1,11 @@
 {
  "format": 1,
- "updated": "2026-12-13T15:56:59+09:00",
+ "updated": "2026-12-14T18:19:11+09:00",
  "topics": {
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-13",
-   "count": 9,
+   "last": "2026-12-14",
+   "count": 10,
    "where": [
     "store"
    ],
@@ -16,7 +16,7 @@
   },
   "vegetables": {
    "since": "2026-12-13",
-   "last": "2026-12-13",
+   "last": "2026-12-14",
    "count": 2,
    "where": [
     "store"
@@ -31,7 +31,7 @@
  "sources": {
   "sej": {
    "ok": true,
-   "items": 40
+   "items": 41
   },
   "famima": {
    "ok": true,
@@ -51,7 +51,7 @@
   },
   "daily": {
    "ok": true,
-   "items": 22
+   "items": 23
   },
   "maff": {
    "ok": true,
@@ -63,7 +63,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 81
+   "items": 89
   },
   "govonline": {
    "ok": true,
