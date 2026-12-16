@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-16T00:13:59+09:00",
+ "updated": "2026-12-16T18:24:41+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
@@ -48,7 +48,7 @@
   },
   "famima": {
    "ok": true,
-   "items": 84
+   "items": 86
   },
   "lawson": {
    "ok": true,
@@ -76,7 +76,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 93
+   "items": 107
   },
   "govonline": {
    "ok": true,
