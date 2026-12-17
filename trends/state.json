@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-16T18:24:41+09:00",
+ "updated": "2026-12-17T10:41:29+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-16",
+   "last": "2026-12-17",
    "count": 3,
    "where": [
     "store"
@@ -16,7 +16,7 @@
   },
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-16",
+   "last": "2026-12-17",
    "count": 15,
    "where": [
     "store"
@@ -64,7 +64,7 @@
   },
   "daily": {
    "ok": true,
-   "items": 32
+   "items": 34
   },
   "maff": {
    "ok": true,
@@ -76,7 +76,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 107
+   "items": 111
   },
   "govonline": {
    "ok": true,
