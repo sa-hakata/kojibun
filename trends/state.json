@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-17T10:41:29+09:00",
+ "updated": "2026-12-18T09:07:41+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-17",
+   "last": "2026-12-18",
    "count": 3,
    "where": [
     "store"
@@ -16,7 +16,7 @@
   },
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-17",
+   "last": "2026-12-18",
    "count": 15,
    "where": [
     "store"
@@ -44,7 +44,7 @@
  "sources": {
   "sej": {
    "ok": true,
-   "items": 48
+   "items": 49
   },
   "famima": {
    "ok": true,
@@ -59,8 +59,8 @@
    "items": 17
   },
   "ministop": {
-   "ok": true,
-   "items": 0
+   "ok": false,
+   "why": "HTTPError"
   },
   "daily": {
    "ok": true,
@@ -76,7 +76,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 111
+   "items": 104
   },
   "govonline": {
    "ok": true,
