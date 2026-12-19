@@ -1,5 +1,5 @@
 {
- "_説明": "毎朝の係が読む18か所(コンビニと国の10か所は 2026-12-13、健康や食の記事の8か所は 2026-12-19 に決めた)。どこも robots.txt と利用の決まりで、自動で読むことを禁じていない(12/13 に確かめた。記事の8か所は 12/19 に robots.txt をもう一度確かめた)。読むのは新商品の名前と、知らせや記事の題名だけで、写さない。kind: store=コンビニの新商品 / media=健康や食の記事(雑誌・新聞) / gov=国の知らせ。how: price=値段の行の上の商品名を読む / feed=RSS の題名を読む",
+ "_説明": "毎朝の係が読む18か所(コンビニと国の10か所は 2026-12-13、健康や食の記事の8か所は 2026-12-19 に決めた)。どこも robots.txt と利用の決まりで、自動で読むことを禁じていない(12/13 に確かめた。記事の8か所は 12/19 に robots.txt をもう一度確かめた)。読むのは新商品の名前と、知らせの題名と、記事の題名と短い紹介文(RSS の description)だけで、写さない。kind: store=コンビニの新商品 / media=健康や食の記事(雑誌・新聞) / gov=国の知らせ。how: price=値段の行の上の商品名を読む / feed=RSS を読む。urls: 記事の所は、食べものや健康の分類の RSS をいくつか読む(12/19 の夜から。同じ題名の記事は1つに数える)。cats: その分類(RSS の category)の記事だけを読む",
  "sources": [
   {"id": "sej", "name": "セブン-イレブン 今週の新商品", "kind": "store", "how": "price", "url": "https://www.sej.co.jp/products/a/thisweek/"},
   {"id": "famima", "name": "ファミリーマート 今週の新商品", "kind": "store", "how": "price", "url": "https://www.family.co.jp/goods/newgoods.html"},
@@ -11,12 +11,12 @@
   {"id": "caa", "name": "消費者庁 新着(RSS)", "kind": "gov", "how": "feed", "url": "https://www.caa.go.jp/news.rss"},
   {"id": "mhlw", "name": "厚生労働省 新着(RSS)", "kind": "gov", "how": "feed", "url": "https://www.mhlw.go.jp/stf/news.rdf"},
   {"id": "govonline", "name": "政府広報オンライン(RSS)", "kind": "gov", "how": "feed", "url": "https://www.gov-online.go.jp/rss/index.rdf"},
-  {"id": "eiyo", "name": "栄養と料理ぷらす(女子栄養大学出版部。RSS)", "kind": "media", "how": "feed", "url": "https://www.eiyotoryori-plus.com/feed"},
-  {"id": "croissant", "name": "クロワッサン オンライン(マガジンハウス。RSS)", "kind": "media", "how": "feed", "url": "https://croissant-online.jp/feed/"},
+  {"id": "eiyo", "name": "栄養と料理ぷらす(女子栄養大学出版部。栄養・健康・料理・食文化の分類の RSS)", "kind": "media", "how": "feed", "urls": ["https://www.eiyotoryori-plus.com/category/webmagazine/nutrition/feed/", "https://www.eiyotoryori-plus.com/category/webmagazine/health/feed/", "https://www.eiyotoryori-plus.com/category/webmagazine/cooking/feed/", "https://www.eiyotoryori-plus.com/category/webmagazine/food-culture/feed/"]},
+  {"id": "croissant", "name": "クロワッサン オンライン(マガジンハウス。レシピ・グルメ・ウェルネスの分類の RSS)", "kind": "media", "how": "feed", "urls": ["https://croissant-online.jp/health/recipe/feed/", "https://croissant-online.jp/life/gourmet/feed/", "https://croissant-online.jp/health/wellness/feed/"]},
   {"id": "orangepage", "name": "オレンジページnet(RSS)", "kind": "media", "how": "feed", "url": "https://www.orangepage.net/feed"},
-  {"id": "fytte", "name": "FYTTE(ワン・パブリッシング。RSS)", "kind": "media", "how": "feed", "url": "https://fytte.jp/feed"},
-  {"id": "esse", "name": "ESSE online(扶桑社。RSS)", "kind": "media", "how": "feed", "url": "https://esse-online.jp/list/feed/rss"},
-  {"id": "allabout_health", "name": "All About 健康(RSS)", "kind": "media", "how": "feed", "url": "https://rss.allabout.co.jp/aa/latest/ry/r_health/"},
+  {"id": "fytte", "name": "FYTTE(ワン・パブリッシング。ダイエット・ヘルスケアの分類の RSS)", "kind": "media", "how": "feed", "urls": ["https://fytte.jp/news/cat/diet/feed/", "https://fytte.jp/news/cat/healthcare/feed/"]},
+  {"id": "esse", "name": "ESSE online(扶桑社。RSS のうち、フードと健康の分類の記事だけ)", "kind": "media", "how": "feed", "url": "https://esse-online.jp/list/feed/rss", "cats": ["フード", "健康"]},
+  {"id": "allabout_health", "name": "All About 健康・グルメ(RSS)", "kind": "media", "how": "feed", "urls": ["https://rss.allabout.co.jp/aa/latest/ry/r_health/", "https://rss.allabout.co.jp/aa/latest/ry/r_gourmet/"]},
   {"id": "nissyoku", "name": "日本食糧新聞 速報(RSS)", "kind": "media", "how": "feed", "url": "https://news.nissyoku.co.jp/archives/news-cat/001/feed"},
   {"id": "shokuhin", "name": "食品新聞(RSS)", "kind": "media", "how": "feed", "url": "https://shokuhin.net/feed/"}
  ],
