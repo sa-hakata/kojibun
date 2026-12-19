@@ -1,13 +1,14 @@
 {
  "format": 1,
- "updated": "2026-12-19T09:03:28+09:00",
+ "updated": "2026-12-19T17:57:19+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
    "last": "2026-12-19",
-   "count": 3,
+   "count": 5,
    "where": [
-    "store"
+    "store",
+    "media"
    ],
    "kinds": [
     "お弁当",
@@ -17,7 +18,7 @@
   "fiber_grain": {
    "since": "2026-12-13",
    "last": "2026-12-19",
-   "count": 15,
+   "count": 16,
    "where": [
     "store"
    ],
@@ -49,7 +50,33 @@
    "kinds": []
   }
  },
- "watch": {},
+ "watch": {
+  "gut_care": {
+   "name": "腸活",
+   "last": "2026-12-19",
+   "count": 2,
+   "days": 1
+  }
+ },
+ "media": {
+  "gluten_free": {
+   "shokuhin": "2026-12-14"
+  },
+  "fermented": {
+   "esse": "2026-12-18",
+   "shokuhin": "2026-12-18"
+  },
+  "fiber_grain": {
+   "shokuhin": "2026-12-14"
+  },
+  "protein": {
+   "shokuhin": "2026-12-15"
+  },
+  "gut_care": {
+   "fytte": "2026-12-17",
+   "shokuhin": "2026-12-14"
+  }
+ },
  "sources": {
   "sej": {
    "ok": true,
@@ -57,7 +84,7 @@
   },
   "famima": {
    "ok": true,
-   "items": 80
+   "items": 81
   },
   "lawson": {
    "ok": true,
@@ -90,6 +117,38 @@
   "govonline": {
    "ok": true,
    "items": 20
+  },
+  "eiyo": {
+   "ok": true,
+   "items": 10
+  },
+  "croissant": {
+   "ok": true,
+   "items": 18
+  },
+  "orangepage": {
+   "ok": true,
+   "items": 10
+  },
+  "fytte": {
+   "ok": true,
+   "items": 10
+  },
+  "esse": {
+   "ok": true,
+   "items": 30
+  },
+  "allabout_health": {
+   "ok": true,
+   "items": 13
+  },
+  "nissyoku": {
+   "ok": true,
+   "items": 10
+  },
+  "shokuhin": {
+   "ok": true,
+   "items": 80
   }
  }
 }
