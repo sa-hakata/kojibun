@@ -3,7 +3,7 @@
 # ・毎朝、コンビニの新商品の名前と、健康や食の記事・国の知らせの題名だけを読む(読む所は tools/trends/sources.json の18か所)
 # ・アプリに出す文は、辞書(tools/trends/topics.json)の確かめた文だけ。店や役所、記事を出した所の名前は出さない
 # ・作った today.json と、係の覚え書き state.json を、この置き場に残す
-# ・サポートとプライバシーポリシーのページ(index.html・privacy.html)も、いっしょにページに置き直す
+# ・サポートとプライバシーポリシーのページ(index.html・privacy.html)と、表紙の天気(tenki/now.json)も、いっしょにページに置き直す
 #   (ページの直しを main に送った時も、ここで置き直す)
 #
 # 2026-12-13 に置いた。12/19 に、記事の8か所を足し、動く時刻を3時17分にした。
@@ -71,6 +71,8 @@ jobs:
           mkdir -p _site/trends
           cp index.html privacy.html _site/
           if [ -f trends/today.json ]; then cp trends/today.json _site/trends/; fi
+          # 表紙の天気(tenki.yml と同じもの)。置き直すと前の天気が消えるので、ここでも作る。読めない時は天気だけ出さない
+          python3 -I tools/tenki/tenki.py --out _site/tenki || true
 
       - uses: actions/upload-pages-artifact@v5
         with:

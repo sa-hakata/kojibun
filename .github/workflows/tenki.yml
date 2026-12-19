@@ -1,0 +1,52 @@
+# こじぶんの表紙の天気を、1時間ごとに作って、ページ(https://sa-hakata.github.io/kojibun/tenki/now.json)に置く。
+#
+# ・気象庁の公開データ(アメダスの気温と降水、天気予報)だけを読む。読む所と作り方は tools/tenki/tenki.py
+# ・置き場には残さない(1時間ごとに残すと、記録がふくらむので)。作ったら、そのままページに置く
+# ・ページは1回置くと全部が入れかわるので、サポート・プライバシーポリシー・話題の食べものも、いっしょに置き直す
+#   (話題の食べもの trends.yml の置き直しにも、天気を作る1行を足すこと)
+#
+# 2026-12-20 に置いた。
+
+name: 表紙の天気
+
+on:
+  schedule:
+    - cron: "7 * * * *"       # 毎時7分。気象庁のアメダスが新しくなったあと。GitHub がこむと少しおくれる
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: ページに置くものを集め、天気を作る
+        run: |
+          mkdir -p _site/trends
+          cp index.html privacy.html _site/
+          if [ -f trends/today.json ]; then cp trends/today.json _site/trends/; fi
+          python3 -I tools/tenki/tenki.py --out _site/tenki
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5
