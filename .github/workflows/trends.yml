@@ -1,18 +1,18 @@
 # こじぶんの「話題の食べもの」を毎朝作って、ページ(https://sa-hakata.github.io/kojibun/)に置く。
 #
-# ・毎朝6時(日本時間)に、コンビニの新商品の名前と国の知らせの題名だけを読む(読む所は tools/trends/sources.json の10か所)
-# ・アプリに出す文は、辞書(tools/trends/topics.json)の確かめた文だけ。店や役所の名前は出さない
+# ・毎朝、コンビニの新商品の名前と、健康や食の記事・国の知らせの題名だけを読む(読む所は tools/trends/sources.json の18か所)
+# ・アプリに出す文は、辞書(tools/trends/topics.json)の確かめた文だけ。店や役所、記事を出した所の名前は出さない
 # ・作った today.json と、係の覚え書き state.json を、この置き場に残す
 # ・サポートとプライバシーポリシーのページ(index.html・privacy.html)も、いっしょにページに置き直す
 #   (ページの直しを main に送った時も、ここで置き直す)
 #
-# 2026-12-13 に置いた。
+# 2026-12-13 に置いた。12/19 に、記事の8か所を足し、動く時刻を3時17分にした。
 
 name: 話題の食べもの
 
 on:
   schedule:
-    - cron: "0 21 * * *"      # 毎朝6時(日本時間)。GitHub がこんでいると、少しおくれることがある
+    - cron: "17 18 * * *"     # 毎朝3時17分(日本時間)。GitHub がこむと数時間おくれるので、6時ごろまでに新しくなるよう早めにしている
   workflow_dispatch:          # 手で1回動かす時
   push:
     branches: [main]          # ページを直して送った時(この時は話題を作らず、置き直すだけ)
@@ -34,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: 10か所を読んで、today.json を作る
+      - name: 18か所を読んで、today.json を作る
         run: python3 -I tools/trends/trends.py --out trends
 
       - name: 変わっていたら残す
