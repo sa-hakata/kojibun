@@ -67,6 +67,10 @@ BANNED = re.compile(
     r"栄養と料理|女子栄養|マガジンハウス|オレンジページ|FYTTE|ESSE|扶桑社|All ?About|オールアバウト|ワン・パブリッシング|食糧新聞|食品新聞|"
     r"学会|WHO|NIH|eJIM|HFNet|ヘルスネット|健康日本21|食事摂取基準|ガイドライン|論文|研究で|調査で|https?://|"
     r"診断|治る|治す|治ら|治り|治療")
+# 画面に出る文に、「です・ます」を残さない(こじぶんは「〜だよ」で話す。scripts/build_trends.py と同じ決まり)
+POLITE = re.compile(r"(です|ます|ません|ました|でした|ましょう|ください)(?=[)）]?。|[)）]?$)")
+# 話題の文の並び。pick は「ぼくなら、こう選ぶ」(1〜2こ。2026-12-19)
+LIST_KEYS = ("for", "unclear", "pick", "tip", "care", "consult")
 
 
 # ---------------------------------------------------------------- 読む
@@ -332,12 +336,16 @@ def check_topics(D):
                 bad.append(f"{tid}: {k} がない")
         if not t.get("words"):
             bad.append(f"{tid}: words がない")
-        for k in ("for", "unclear", "tip", "care", "consult"):
+        for k in LIST_KEYS:
             if not isinstance(t.get(k, []), list):
                 bad.append(f"{tid}: {k} は並び(list)にする")
+        if isinstance(t.get("pick", []), list) and len(t.get("pick", [])) > 2:
+            bad.append(f"{tid}: pick は2こまで")
         for s in display_strings(t):
             if BANNED.search(s):
                 bad.append(f"{tid}: 出してはいけない言葉 → {s}")
+            if POLITE.search(s):
+                bad.append(f"{tid}: 「です・ます」が残っている → {s}")
             if len(s) > 200:
                 bad.append(f"{tid}: 長すぎる → {s[:40]}…")
         for k in ("storeLine",):
@@ -354,7 +362,7 @@ def check_topics(D):
 def display_strings(t):
     out = [t.get("name", ""), t.get("what", ""), t.get("storeLine", ""), t.get("storePlain", ""), t.get("govLine", ""),
            t.get("mediaLine", "")]
-    for k in ("for", "unclear", "tip", "care", "consult"):
+    for k in LIST_KEYS:
         out += t.get(k, [])
     return [s for s in out if s]
 
@@ -402,7 +410,7 @@ def build(D, S, items_by_kind, today, prev_state, now_iso, source_log, media=Non
         if cur:
             state["topics"][t["id"]] = cur
             curs[t["id"]] = cur
-        lib = {k: t[k] for k in ("id", "name", "icon", "hue", "what", "for", "unclear", "tip", "care", "consult", "learn") if k in t}
+        lib = {k: t[k] for k in ("id", "name", "icon", "hue", "what", "for", "unclear", "pick", "tip", "care", "consult", "learn") if k in t}
         out_topics.append((t, lib))
         print(f"  {t['id']:<14} コンビニ {len(sh):>3}  国 {len(gh):>2}  記事 {len(mseen)}か所"
               f"{' (' + ' '.join(sorted(mseen)) + ')' if mseen else ''}{'  (旬の月の外)' if not season_ok else ''}"
@@ -457,7 +465,7 @@ def check_output(j):
     for t in j["topics"]:
         strings = display_strings(t) + ([t["now"]["line"]] + t["now"]["where"] + t["now"]["kinds"] if "now" in t else [])
         for s in strings:
-            if BANNED.search(s):
+            if BANNED.search(s) or POLITE.search(s):
                 bad.append(f"{t['id']}: {s}")
     return bad
 
