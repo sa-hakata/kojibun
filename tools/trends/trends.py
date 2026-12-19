@@ -3,17 +3,24 @@
 
 GitHub の上で毎朝6時(日本時間)に動く。この Mac でも試せる:
 
-  python3 -I trends.py --out ../試し                 10か所を読んで、試しのフォルダに書く
+  python3 -I trends.py --out ../試し                 18か所を読んで、試しのフォルダに書く
   python3 -I trends.py --out ../試し --save ../試し/pages   読んだページも残す(あとで同じページで試せる)
   python3 -I trends.py --out ../試し --pages ../試し/pages  ネットに出ず、残したページで試す
   python3 -I trends.py --check                         辞書(topics.json)だけを確かめる
 
-読む: sources.json(読む10か所)・topics.json(確かめた話題の辞書。scripts/build_trends.py が作る)・前の state.json
+読む: sources.json(読む18か所)・topics.json(確かめた話題の辞書。scripts/build_trends.py が作る)・前の state.json
 書く: today.json(アプリが読む)・state.json(話題が出はじめた日など、係の覚え書き)
 
+読む所は3つの種類(sources.json の kind):
+  store = コンビニの新商品(6か所)  gov = 国の知らせ(4か所)  media = 健康や食の記事(雑誌・新聞の8か所。2026-12-19 から)
+
 決まり:
-- 読むのは、新商品の名前と知らせの題名だけ。文は写さない。アプリに出す文は、すべて辞書の確かめた文。
-- 店や役所の名前は today.json に書かない(こじぶんの画面に出どころの名前を出さない決まり)。
+- 読むのは、新商品の名前と、知らせや記事の題名だけ。文は写さない。アプリに出す文は、すべて辞書の確かめた文。
+- 店や役所、記事を出した所の名前は today.json に書かない(こじぶんの画面に出どころの名前を出さない決まり)。
+- 記事は、ここ FEED_DAYS 日のうちに、MEDIA_MIN か所(雑誌・新聞)以上に出た話題だけを「いま話題」にする。
+  1か所がたくさん書いても話題にしない。値上げ・旅・人事などの記事は数えない(topics.json の skipArticles)。
+- 記事の題名は state.json にも残さない(話題ごとに「どの所に、最後にいつの記事で出たか」の日だけを残す)。
+  GitHub の上で動く時は、記事の題名を記録(だれでも見られる)に書き出さない。
 - 1か所ずつ、間をあけて読む。読めなかった所は飛ばして、ほかで作る。
 - 辞書にない話題(まだ確かめていない話題)は today.json に出さず、state.json の watch に数えてためておく。
 """
@@ -38,14 +45,18 @@ UA = "Mozilla/5.0 (compatible; food-trends-reader/1.0)"
 FORMAT = 1
 HOLD_DAYS = 7          # 最後に見た日から、この日数のあいだは「いま話題」として出す
 FRESH_DAYS = 3         # 係が止まっても、作った日からこの日数をすぎたら、アプリは「いま話題」を出さない
-FEED_DAYS = 10         # 知らせ(RSS)は、この日数より古いものは読まない
+FEED_DAYS = 10         # 知らせや記事(RSS)は、この日数より古いものは読まない
+MEDIA_MIN = 2          # 記事は、FEED_DAYS のうちに、この数の所(雑誌・新聞)に出た話題だけを「いま話題」にする
 MAX_BYTES = 3_000_000
 WAIT_SEC = 2.0
 
-WHERE_LABEL = {"store": "コンビニの新商品", "gov": "国の知らせ"}
-# today.json の画面に出る文に、あってはいけない言葉(店・役所・出どころの名前)
+WHERE_LABEL = {"store": "コンビニの新商品", "media": "健康や食の記事", "gov": "国の知らせ"}
+KINDS = ("store", "media", "gov")
+ON_GITHUB = os.environ.get("GITHUB_ACTIONS") == "true"
+# today.json の画面に出る文に、あってはいけない言葉(店・役所・記事を出した所・出どころの名前)
 BANNED = re.compile(
     r"セブン|ファミリーマート|ファミマ|ローソン|ミニストップ|ヤマザキ|農林水産省|農水省|消費者庁|厚生労働省|厚労省|政府広報|内閣府|"
+    r"栄養と料理|女子栄養|マガジンハウス|オレンジページ|FYTTE|ESSE|扶桑社|All ?About|オールアバウト|ワン・パブリッシング|食糧新聞|食品新聞|"
     r"学会|WHO|NIH|eJIM|HFNet|ヘルスネット|健康日本21|食事摂取基準|ガイドライン|論文|研究で|調査で|https?://|"
     r"診断|治る|治す|治ら|治り|治療")
 
@@ -126,8 +137,8 @@ def price_items(text):
     return names
 
 
-def feed_items(text, today):
-    """知らせ(RSS・RDF・Atom): 題名を読む。FEED_DAYS より古いものは読まない"""
+def feed_entries(text, today):
+    """知らせや記事(RSS・RDF・Atom): 題名と日付(ない時は None)を読む。FEED_DAYS より古いものは読まない"""
     blocks = re.findall(r"(?is)<item\b[^>]*>(.*?)</item>", text) or re.findall(r"(?is)<entry\b[^>]*>(.*?)</entry>", text)
     out, seen = [], set()
     for b in blocks:
@@ -140,8 +151,13 @@ def feed_items(text, today):
             continue
         if title and title not in seen:
             seen.add(title)
-            out.append(title)
+            out.append((title, d))
     return out
+
+
+def feed_items(text, today):
+    """知らせ(RSS・RDF・Atom): 題名だけを読む"""
+    return [t for t, _ in feed_entries(text, today)]
 
 
 def feed_date(block):
@@ -187,12 +203,42 @@ def days_between(a, b):
     return (dt.date.fromisoformat(b) - dt.date.fromisoformat(a)).days
 
 
+def join_kinds(kinds):
+    """食べものの種類を「お弁当やおむすび、サラダ」のように並べる(文の中では「・」でまとめない決まり)"""
+    if len(kinds) <= 1:
+        return "".join(kinds)
+    return kinds[0] + "や" + "、".join(kinds[1:])
+
+
 def line_for(topic, where, kinds):
+    """いま話題の1行。コンビニ → 国の知らせ → 記事 の順に、1つだけ言う"""
     if "store" in where:
         if kinds and topic.get("storeLine"):
-            return topic["storeLine"].format(where=WHERE_LABEL["store"], kinds="・".join(kinds))
+            return topic["storeLine"].format(where=WHERE_LABEL["store"], kinds=join_kinds(kinds))
         return topic.get("storePlain", "").format(where=WHERE_LABEL["store"])
-    return topic.get("govLine", "")
+    if "gov" in where:
+        return topic.get("govLine", "")
+    return topic.get("mediaLine", "")
+
+
+def media_seen(topic, media, skip, prev, today, media_ids):
+    """記事: この話題が「どの所に、最後にいつの記事で出たか」(題名は残さない)。
+    前の覚え書きに今日読んだ分を足し、FEED_DAYS より前のものと、もう読まない所のものは消す"""
+    seen = {sid: d for sid, d in (prev or {}).items() if sid in media_ids}
+    for sid, entries in media.items():
+        days = [min(d or today, today) for title, d in entries
+                if not any(x in title for x in skip) and hits_of(topic, [title])]
+        if days:
+            newest = max(days).isoformat()
+            seen[sid] = max(seen.get(sid, newest), newest)
+    today_s = today.isoformat()
+    return {sid: d for sid, d in sorted(seen.items()) if 0 <= days_between(d, today_s) <= FEED_DAYS}
+
+
+def media_titles(topic, media, skip):
+    """試しの時に見る、当たった記事の題名(GitHub の上では出さない)"""
+    return [(sid, title) for sid, entries in media.items() for title, _ in entries
+            if not any(x in title for x in skip) and hits_of(topic, [title])]
 
 
 def check_topics(D):
@@ -204,7 +250,7 @@ def check_topics(D):
         if not re.fullmatch(r"[a-z0-9_]{1,40}", tid) or tid in ids:
             bad.append(f"id がおかしい: {tid}")
         ids.add(tid)
-        for k in ("name", "what", "storeLine", "storePlain", "govLine"):
+        for k in ("name", "what", "storeLine", "storePlain", "govLine", "mediaLine"):
             if not t.get(k):
                 bad.append(f"{tid}: {k} がない")
         if not t.get("words"):
@@ -229,7 +275,8 @@ def check_topics(D):
 
 
 def display_strings(t):
-    out = [t.get("name", ""), t.get("what", ""), t.get("storeLine", ""), t.get("storePlain", ""), t.get("govLine", "")]
+    out = [t.get("name", ""), t.get("what", ""), t.get("storeLine", ""), t.get("storePlain", ""), t.get("govLine", ""),
+           t.get("mediaLine", "")]
     for k in ("for", "unclear", "tip", "care", "consult"):
         out += t.get(k, [])
     return [s for s in out if s]
@@ -237,29 +284,38 @@ def display_strings(t):
 
 # ---------------------------------------------------------------- 作る
 
-def build(D, S, items_by_kind, today, prev_state, now_iso, source_log):
+def build(D, S, items_by_kind, today, prev_state, now_iso, source_log, media=None):
+    """media: 記事の所ごとの (題名, 日付) の並び({所の id: [...]})"""
     today_s = today.isoformat()
     kinds = D.get("kinds", [])
     skip = D.get("skipTitles", [])
+    skip_media = D.get("skipArticles", [])
     gov_items = [t for t in items_by_kind.get("gov", []) if not any(x in t for x in skip)]
     store_items = items_by_kind.get("store", [])
+    media = media or {}
+    media_ids = {s["id"] for s in S if s.get("kind") == "media"}
+    prev_media = prev_state.get("media", {})
     # まだ確かめていない話題の覚え書きは、辞書の watch にあるものだけ、60日まで残す
     watch_ids = {w["id"] for w in D.get("watch", [])}
     old_watch = {k: v for k, v in prev_state.get("watch", {}).items()
                  if k in watch_ids and days_between(v.get("last", today_s), today_s) <= 60}
-    state = {"format": FORMAT, "updated": now_iso, "topics": {}, "watch": old_watch, "sources": source_log}
+    state = {"format": FORMAT, "updated": now_iso, "topics": {}, "watch": old_watch, "media": {}, "sources": source_log}
     out_topics = []
     for t in D["topics"]:
         sh, gh = hits_of(t, store_items), hits_of(t, gov_items)
+        mseen = media_seen(t, media, skip_media, prev_media.get(t["id"]), today, media_ids)
+        if mseen:
+            state["media"][t["id"]] = mseen
         need = t.get("min", 2)
-        hit = len(sh) >= need or len(gh) >= 1
+        hit = len(sh) >= need or len(gh) >= 1 or len(mseen) >= MEDIA_MIN
         prev = prev_state.get("topics", {}).get(t["id"])
         cur = None
         if hit:
-            where = (["store"] if len(sh) >= need else []) + (["gov"] if gh else [])
+            where = ((["store"] if len(sh) >= need else []) + (["media"] if len(mseen) >= MEDIA_MIN else [])
+                     + (["gov"] if gh else []))
             k = kinds_of(sh, kinds) if "store" in where else []
             since = prev["since"] if prev and days_between(prev["last"], today_s) <= HOLD_DAYS else today_s
-            cur = {"since": since, "last": today_s, "count": len(sh) + len(gh), "where": where, "kinds": k}
+            cur = {"since": since, "last": today_s, "count": len(sh) + len(gh) + len(mseen), "where": where, "kinds": k}
         elif prev and days_between(prev["last"], today_s) < HOLD_DAYS:
             cur = prev
         if cur:
@@ -276,17 +332,24 @@ def build(D, S, items_by_kind, today, prev_state, now_iso, source_log):
                 "until": until,
             }
         out_topics.append(lib)
-        print(f"  {t['id']:<14} コンビニ {len(sh):>3}  国 {len(gh):>2}  {'→ いま話題' if cur else ''}")
+        print(f"  {t['id']:<14} コンビニ {len(sh):>3}  国 {len(gh):>2}  記事 {len(mseen)}か所"
+              f"{' (' + ' '.join(sorted(mseen)) + ')' if mseen else ''}  {'→ いま話題' if cur else ''}")
         for x in (sh + gh)[:4]:
             print(f"      ・{x[:60]}")
+        if not ON_GITHUB:
+            for sid, x in media_titles(t, media, skip_media)[:6]:
+                print(f"      ・[{sid}] {x[:60]}")
     # まだ確かめていない話題: 数えてためておくだけ(アプリには出さない)
     for w in D.get("watch", []):
-        n = len(hits_of(w, store_items)) + len(hits_of(w, gov_items))
+        mseen = media_seen(w, media, skip_media, prev_media.get(w["id"]), today, media_ids)
+        if mseen:
+            state["media"][w["id"]] = mseen
+        n = len(hits_of(w, store_items)) + len(hits_of(w, gov_items)) + len(media_titles(w, media, skip_media))
         old = state["watch"].get(w["id"], {"days": 0})
         if n:
             state["watch"][w["id"]] = {"name": w.get("name", w["id"]), "last": today_s, "count": n,
                                        "days": old.get("days", 0) + (0 if old.get("last") == today_s else 1)}
-            print(f"  (まだ確かめていない話題) {w['id']}: {n}")
+            print(f"  (まだ確かめていない話題) {w['id']}: {n}  記事 {len(mseen)}か所")
     out_topics.sort(key=lambda x: (0 if "now" in x else 1, -(x.get("now", {}).get("count", 0))))
     today_json = {
         "format": FORMAT,
@@ -338,6 +401,11 @@ def main():
         return
     with open(a.sources, encoding="utf-8") as f:
         S = json.load(f)["sources"]
+    bad = [s.get("id", "?") for s in S if s.get("kind") not in KINDS or s.get("how") not in ("price", "feed")
+           or (s.get("kind") == "media" and s.get("how") != "feed")]
+    if bad or len({s["id"] for s in S}) != len(S):
+        print("sources.json に直す所があります: " + (", ".join(bad) or "id が重なっている"))
+        sys.exit(2)
 
     now = dt.datetime.now(JST).replace(microsecond=0)
     today = dt.date.fromisoformat(a.today) if a.today else now.date()
@@ -346,7 +414,7 @@ def main():
     if a.save:
         os.makedirs(a.save, exist_ok=True)
 
-    items_by_kind, log, ok = {"store": [], "gov": []}, {}, 0
+    items_by_kind, media, log, ok = {k: [] for k in KINDS}, {}, {}, 0
     for i, s in enumerate(S):
         try:
             if a.pages:
@@ -359,7 +427,12 @@ def main():
                 if a.save:
                     with open(os.path.join(a.save, s["id"] + ".txt"), "w", encoding="utf-8") as f:
                         f.write(text)
-            items = price_items(text) if s["how"] == "price" else feed_items(text, today)
+            if s["kind"] == "media":
+                entries = [(norm(x), d) for x, d in feed_entries(text, today)]
+                media[s["id"]] = entries
+                items = [x for x, _ in entries]
+            else:
+                items = price_items(text) if s["how"] == "price" else feed_items(text, today)
             items_by_kind[s["kind"]] += [norm(x) for x in items]
             log[s["id"]] = {"ok": True, "items": len(items)}
             ok += 1
@@ -376,8 +449,9 @@ def main():
     if os.path.exists(state_path):
         with open(state_path, encoding="utf-8") as f:
             prev = json.load(f)
-    print(f"\n{today.isoformat()} の話題(コンビニ {len(items_by_kind['store'])}こ・国 {len(items_by_kind['gov'])}こ から)")
-    today_json, state = build(D, S, items_by_kind, today, prev, now_iso, log)
+    print(f"\n{today.isoformat()} の話題(コンビニ {len(items_by_kind['store'])}こ・記事 {len(items_by_kind['media'])}こ"
+          f"・国 {len(items_by_kind['gov'])}こ から)")
+    today_json, state = build(D, S, items_by_kind, today, prev, now_iso, log, media)
     bad = check_output(today_json)
     if bad:
         print("出してはいけない言葉が入ったので、書きません:\n  " + "\n  ".join(bad))
