@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-18T09:07:41+09:00",
+ "updated": "2026-12-19T09:03:28+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "count": 3,
    "where": [
     "store"
@@ -16,7 +16,7 @@
   },
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "count": 15,
    "where": [
     "store"
@@ -38,6 +38,15 @@
     "サラダ",
     "めん"
    ]
+  },
+  "functional": {
+   "since": "2026-12-19",
+   "last": "2026-12-19",
+   "count": 1,
+   "where": [
+    "gov"
+   ],
+   "kinds": []
   }
  },
  "watch": {},
@@ -48,27 +57,27 @@
   },
   "famima": {
    "ok": true,
-   "items": 86
+   "items": 80
   },
   "lawson": {
    "ok": true,
-   "items": 28
+   "items": 16
   },
   "natural": {
    "ok": true,
    "items": 17
   },
   "ministop": {
-   "ok": false,
-   "why": "HTTPError"
+   "ok": true,
+   "items": 0
   },
   "daily": {
    "ok": true,
-   "items": 34
+   "items": 23
   },
   "maff": {
    "ok": true,
-   "items": 22
+   "items": 24
   },
   "caa": {
    "ok": true,
@@ -76,7 +85,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 104
+   "items": 109
   },
   "govonline": {
    "ok": true,
