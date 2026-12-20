@@ -3,11 +3,14 @@
 
 ・気象庁の公開データ(アメダスのいまの気温と降水、天気予報)だけを読む。
 ・県庁のある町(北海道は 札幌・函館・旭川・釧路)の分を、1つのファイル now.json にまとめる。
+・町ごとに、今日と明日の予報(天気と、いちばん高い・低い気温)も入れる。
+  GitHub の毎時の動きがおくれて、いまの天気が古くなった時は、アプリがこの予報を使う。
 ・アプリは、このファイルを受け取って、えらんだところの分だけを出す(すんでいるところは、どこにも送らない)。
 
 使い方: python3 -I tenki.py --out tenki     → tenki/now.json を作る
 """
 import argparse
+import datetime
 import json
 import math
 import os
@@ -116,6 +119,53 @@ def kind(code, temp, rain):
     return "kumori"
 
 
+YOHO = {"1": "hare", "2": "kumori", "3": "ame", "4": "yuki"}
+
+
+def yoho(fc, days):
+    """今日と明日の予報。{"day","tenki","hi","lo"}(気温が分からない日は、そのキーを入れない)"""
+    code, hi, lo = {}, {}, {}
+    try:
+        ts = fc[0]["timeSeries"]
+        for td, c in zip(ts[0]["timeDefines"], ts[0]["areas"][0]["weatherCodes"]):
+            code.setdefault(td[:10], c)
+        seen = set()
+        for td, v in zip(ts[2]["timeDefines"], ts[2]["areas"][0]["temps"]):
+            d, hh = td[:10], td[11:13]
+            if v in ("", None):
+                continue
+            if hh == "09":
+                hi[d] = float(v)
+                seen.add(d)
+            elif hh == "00" and d not in seen:   # 朝5時・11時の発表の「今日の0時」は、最高気温のくり返しなので使わない
+                lo[d] = float(v)
+    except Exception:
+        pass
+    try:  # 週間予報で、足りない日をうめる
+        ts = fc[1]["timeSeries"]
+        for td, c in zip(ts[0]["timeDefines"], ts[0]["areas"][0]["weatherCodes"]):
+            code.setdefault(td[:10], c)
+        a = ts[1]["areas"][0]
+        for td, mn, mx in zip(ts[1]["timeDefines"], a.get("tempsMin", []), a.get("tempsMax", [])):
+            if mn not in ("", None):
+                lo.setdefault(td[:10], float(mn))
+            if mx not in ("", None):
+                hi.setdefault(td[:10], float(mx))
+    except Exception:
+        pass
+    out = []
+    for d in days:
+        if d not in code:
+            continue
+        y = {"day": d, "tenki": YOHO.get(code[d][:1], "kumori")}
+        if d in hi:
+            y["hi"] = hi[d]
+        if d in lo:
+            y["lo"] = lo[d]
+        out.append(y)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="tenki")
@@ -126,11 +176,14 @@ def main():
     table = json.loads(get("/amedas/const/amedastable.json"))
     amedas = json.loads(get(f"/amedas/data/map/{stamp}.json"))
 
-    codes = {}
+    today = datetime.date(int(at[:4]), int(at[5:7]), int(at[8:10]))
+    days = [today.isoformat(), (today + datetime.timedelta(days=1)).isoformat()]
+    codes, yohos = {}, {}
     for office in sorted({p[4] for p in POINTS}):
         try:
             fc = json.loads(get(f"/forecast/data/forecast/{office}.json"))
             codes[office] = fc[0]["timeSeries"][0]["areas"][0]["weatherCodes"][0]
+            yohos[office] = yoho(fc, days)
         except Exception as e:  # 1つの地方が読めなくても、ほかは出す
             print(f"予報を読めない {office}: {e}", file=sys.stderr)
 
@@ -143,6 +196,8 @@ def main():
             print(f"気温がない {name}({sid})", file=sys.stderr)
             continue
         areas[name] = {"tenki": kind(codes.get(office), temp, rain), "kion": round(temp, 1)}
+        if yohos.get(office):
+            areas[name]["yoho"] = yohos[office]
 
     if len(areas) < 40:
         sys.exit(f"読めたのが {len(areas)} か所だけなので、出さない")
