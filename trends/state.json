@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-20T06:24:06+09:00",
+ "updated": "2026-12-21T06:40:16+09:00",
  "topics": {
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 13,
    "where": [
     "media",
@@ -14,7 +14,7 @@
   },
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 10,
    "where": [
     "store"
@@ -25,21 +25,9 @@
     "サラダ"
    ]
   },
-  "vegetables": {
-   "since": "2026-12-13",
-   "last": "2026-12-14",
-   "count": 2,
-   "where": [
-    "store"
-   ],
-   "kinds": [
-    "サラダ",
-    "めん"
-   ]
-  },
   "functional": {
    "since": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 3,
    "where": [
     "gov"
@@ -48,7 +36,7 @@
   },
   "daikon": {
    "since": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 15,
    "where": [
     "media"
@@ -57,7 +45,7 @@
   },
   "broccoli": {
    "since": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 10,
    "where": [
     "media"
@@ -66,7 +54,7 @@
   },
   "kinoko": {
    "since": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "count": 10,
    "where": [
     "media"
@@ -75,7 +63,16 @@
   },
   "gut_care": {
    "since": "2026-12-19",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
+   "count": 10,
+   "where": [
+    "media"
+   ],
+   "kinds": []
+  },
+  "year_end": {
+   "since": "2026-12-21",
+   "last": "2026-12-21",
    "count": 10,
    "where": [
     "media"
@@ -86,9 +83,9 @@
  "watch": {
   "ginger": {
    "name": "しょうが",
-   "last": "2026-12-20",
-   "count": 3,
-   "days": 2
+   "last": "2026-12-21",
+   "count": 2,
+   "days": 3
   }
  },
  "media": {
@@ -111,7 +108,7 @@
   "daikon": {
    "croissant": "2026-12-11",
    "fytte": "2026-12-16",
-   "orangepage": "2026-12-19"
+   "orangepage": "2026-12-20"
   },
   "hakusai": {
    "fytte": "2026-12-16"
@@ -119,6 +116,9 @@
   "broccoli": {
    "esse": "2026-12-19",
    "shokuhin": "2026-12-14"
+  },
+  "greens": {
+   "esse": "2026-12-20"
   },
   "kinoko": {
    "croissant": "2026-12-19",
@@ -130,6 +130,9 @@
   "kabocha": {
    "fytte": "2026-12-09"
   },
+  "sake": {
+   "esse": "2026-12-20"
+  },
   "koya_tofu": {
    "shokuhin": "2026-12-18"
   },
@@ -138,10 +141,11 @@
    "shokuhin": "2026-12-14"
   },
   "nabe_soup": {
-   "orangepage": "2026-12-19"
+   "orangepage": "2026-12-20"
   },
   "year_end": {
-   "croissant": "2026-12-17"
+   "croissant": "2026-12-17",
+   "orangepage": "2026-12-20"
   },
   "summer_veg": {
    "orangepage": "2026-12-19",
@@ -186,7 +190,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 102
+   "items": 90
   },
   "govonline": {
    "ok": true,
@@ -194,7 +198,7 @@
   },
   "eiyo": {
    "ok": true,
-   "items": 8
+   "items": 9
   },
   "croissant": {
    "ok": true,
@@ -210,11 +214,11 @@
   },
   "esse": {
    "ok": true,
-   "items": 4
+   "items": 6
   },
   "allabout_health": {
    "ok": true,
-   "items": 18
+   "items": 17
   },
   "nissyoku": {
    "ok": true,
