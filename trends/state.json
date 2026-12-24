@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-24T08:02:31+09:00",
+ "updated": "2026-12-25T07:59:30+09:00",
  "topics": {
   "gluten_free": {
    "since": "2026-12-22",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -13,7 +13,7 @@
   },
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 20,
    "where": [
     "media"
@@ -22,7 +22,7 @@
   },
   "fiber_grain": {
    "since": "2026-12-13",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 16,
    "where": [
     "media",
@@ -41,7 +41,7 @@
   },
   "daikon": {
    "since": "2026-12-19",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 20,
    "where": [
     "media"
@@ -50,7 +50,7 @@
   },
   "hakusai": {
    "since": "2026-12-24",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -59,7 +59,7 @@
   },
   "broccoli": {
    "since": "2026-12-19",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -68,7 +68,7 @@
   },
   "kinoko": {
    "since": "2026-12-19",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 15,
    "where": [
     "media"
@@ -77,7 +77,7 @@
   },
   "citrus": {
    "since": "2026-12-24",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -86,7 +86,7 @@
   },
   "aozakana": {
    "since": "2026-12-23",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -95,7 +95,7 @@
   },
   "gut_care": {
    "since": "2026-12-19",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 10,
    "where": [
     "media"
@@ -104,7 +104,7 @@
   },
   "year_end": {
    "since": "2026-12-21",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 20,
    "where": [
     "media"
@@ -115,15 +115,15 @@
  "watch": {
   "ginger": {
    "name": "しょうが",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 1,
-   "days": 6
+   "days": 7
   },
   "sleep_food": {
    "name": "睡眠・GABA",
-   "last": "2026-12-24",
+   "last": "2026-12-25",
    "count": 1,
-   "days": 3
+   "days": 4
   }
  },
  "media": {
@@ -133,7 +133,7 @@
   },
   "fermented": {
    "esse": "2026-12-23",
-   "nissyoku": "2026-12-23",
+   "nissyoku": "2026-12-25",
    "orangepage": "2026-12-23",
    "shokuhin": "2026-12-18"
   },
@@ -165,7 +165,7 @@
    "shokuhin": "2026-12-14"
   },
   "greens": {
-   "esse": "2026-12-20"
+   "esse": "2026-12-24"
   },
   "kinoko": {
    "croissant": "2026-12-19",
@@ -174,7 +174,7 @@
   },
   "citrus": {
    "croissant": "2026-12-12",
-   "shokuhin": "2026-12-23"
+   "shokuhin": "2026-12-24"
   },
   "aozakana": {
    "orangepage": "2026-12-22",
@@ -234,11 +234,11 @@
   },
   "daily": {
    "ok": true,
-   "items": 35
+   "items": 30
   },
   "maff": {
    "ok": true,
-   "items": 21
+   "items": 25
   },
   "caa": {
    "ok": true,
@@ -246,7 +246,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 131
+   "items": 134
   },
   "govonline": {
    "ok": true,
@@ -254,11 +254,11 @@
   },
   "eiyo": {
    "ok": true,
-   "items": 11
+   "items": 12
   },
   "croissant": {
    "ok": true,
-   "items": 28
+   "items": 27
   },
   "orangepage": {
    "ok": true,
@@ -270,11 +270,11 @@
   },
   "esse": {
    "ok": true,
-   "items": 5
+   "items": 4
   },
   "allabout_health": {
    "ok": true,
-   "items": 18
+   "items": 15
   },
   "nissyoku": {
    "ok": true,
