@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-28T07:21:28+09:00",
+ "updated": "2026-12-29T10:57:57+09:00",
  "topics": {
   "gluten_free": {
    "since": "2026-12-22",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 10,
    "where": [
     "media"
@@ -13,7 +13,7 @@
   },
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 20,
    "where": [
     "media"
@@ -32,7 +32,7 @@
   },
   "low_carb": {
    "since": "2026-12-26",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 10,
    "where": [
     "media"
@@ -41,8 +41,8 @@
   },
   "low_salt": {
    "since": "2026-12-28",
-   "last": "2026-12-28",
-   "count": 10,
+   "last": "2026-12-29",
+   "count": 15,
    "where": [
     "media"
    ],
@@ -59,7 +59,7 @@
   },
   "daikon": {
    "since": "2026-12-19",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 20,
    "where": [
     "media"
@@ -68,7 +68,7 @@
   },
   "hakusai": {
    "since": "2026-12-24",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 10,
    "where": [
     "media"
@@ -86,7 +86,7 @@
   },
   "kinoko": {
    "since": "2026-12-19",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 15,
    "where": [
     "media"
@@ -95,7 +95,7 @@
   },
   "citrus": {
    "since": "2026-12-24",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 10,
    "where": [
     "media"
@@ -104,7 +104,7 @@
   },
   "aozakana": {
    "since": "2026-12-23",
-   "last": "2026-12-28",
+   "last": "2026-12-29",
    "count": 15,
    "where": [
     "media"
@@ -113,8 +113,8 @@
   },
   "gut_care": {
    "since": "2026-12-19",
-   "last": "2026-12-28",
-   "count": 15,
+   "last": "2026-12-29",
+   "count": 10,
    "where": [
     "media"
    ],
@@ -122,8 +122,8 @@
   },
   "year_end": {
    "since": "2026-12-21",
-   "last": "2026-12-28",
-   "count": 20,
+   "last": "2026-12-29",
+   "count": 25,
    "where": [
     "media"
    ],
@@ -139,9 +139,9 @@
   },
   "sleep_food": {
    "name": "睡眠・GABA",
-   "last": "2026-12-28",
-   "count": 1,
-   "days": 7
+   "last": "2026-12-29",
+   "count": 2,
+   "days": 8
   }
  },
  "media": {
@@ -153,11 +153,10 @@
    "esse": "2026-12-26",
    "nissyoku": "2026-12-25",
    "orangepage": "2026-12-23",
-   "shokuhin": "2026-12-25"
+   "shokuhin": "2026-12-28"
   },
   "fiber_grain": {
-   "nissyoku": "2026-12-21",
-   "shokuhin": "2026-12-14"
+   "nissyoku": "2026-12-21"
   },
   "protein": {
    "shokuhin": "2026-12-15"
@@ -167,6 +166,7 @@
    "shokuhin": "2026-12-26"
   },
   "low_salt": {
+   "allabout_health": "2026-12-29",
    "eiyo": "2026-12-28",
    "shokuhin": "2026-12-25"
   },
@@ -184,8 +184,7 @@
    "shokuhin": "2026-12-23"
   },
   "broccoli": {
-   "esse": "2026-12-25",
-   "shokuhin": "2026-12-14"
+   "esse": "2026-12-25"
   },
   "greens": {
    "esse": "2026-12-24"
@@ -218,25 +217,26 @@
   },
   "gut_care": {
    "esse": "2026-12-25",
-   "fytte": "2026-12-23",
-   "shokuhin": "2026-12-14"
+   "fytte": "2026-12-23"
   },
   "nabe_soup": {
    "orangepage": "2026-12-20"
   },
   "year_end": {
+   "allabout_health": "2026-12-29",
    "croissant": "2026-12-17",
    "fytte": "2026-12-23",
-   "orangepage": "2026-12-28",
-   "shokuhin": "2026-12-25"
+   "orangepage": "2026-12-29",
+   "shokuhin": "2026-12-28"
   },
   "summer_veg": {
    "esse": "2026-12-23",
    "orangepage": "2026-12-22",
-   "shokuhin": "2026-12-25"
+   "shokuhin": "2026-12-29"
   },
   "sleep_food": {
-   "fytte": "2026-12-21"
+   "fytte": "2026-12-21",
+   "shokuhin": "2026-12-28"
   },
   "ginger": {
    "orangepage": "2026-12-19"
@@ -245,11 +245,11 @@
  "sources": {
   "sej": {
    "ok": true,
-   "items": 45
+   "items": 29
   },
   "famima": {
    "ok": true,
-   "items": 39
+   "items": 4
   },
   "lawson": {
    "ok": true,
@@ -257,7 +257,7 @@
   },
   "natural": {
    "ok": true,
-   "items": 7
+   "items": 2
   },
   "ministop": {
    "ok": true,
@@ -265,11 +265,11 @@
   },
   "daily": {
    "ok": true,
-   "items": 19
+   "items": 20
   },
   "maff": {
    "ok": true,
-   "items": 36
+   "items": 32
   },
   "caa": {
    "ok": true,
@@ -277,7 +277,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 117
+   "items": 103
   },
   "govonline": {
    "ok": true,
@@ -297,15 +297,15 @@
   },
   "fytte": {
    "ok": true,
-   "items": 6
+   "items": 7
   },
   "esse": {
    "ok": true,
-   "items": 4
+   "items": 1
   },
   "allabout_health": {
    "ok": true,
-   "items": 12
+   "items": 14
   },
   "nissyoku": {
    "ok": true,
