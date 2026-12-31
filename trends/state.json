@@ -1,10 +1,10 @@
 {
  "format": 1,
- "updated": "2026-12-31T08:40:17+09:00",
+ "updated": "2027-01-01T08:39:58+09:00",
  "topics": {
   "gluten_free": {
    "since": "2026-12-22",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 10,
    "where": [
     "media"
@@ -13,7 +13,7 @@
   },
   "fermented": {
    "since": "2026-12-16",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 20,
    "where": [
     "media"
@@ -32,7 +32,7 @@
   },
   "low_carb": {
    "since": "2026-12-26",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 10,
    "where": [
     "media"
@@ -41,7 +41,7 @@
   },
   "low_salt": {
    "since": "2026-12-28",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 15,
    "where": [
     "media"
@@ -50,7 +50,7 @@
   },
   "daikon": {
    "since": "2026-12-19",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 20,
    "where": [
     "media"
@@ -77,7 +77,7 @@
   },
   "kinoko": {
    "since": "2026-12-19",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 20,
    "where": [
     "media"
@@ -86,7 +86,7 @@
   },
   "citrus": {
    "since": "2026-12-24",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 10,
    "where": [
     "media"
@@ -95,7 +95,7 @@
   },
   "aozakana": {
    "since": "2026-12-23",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 15,
    "where": [
     "media"
@@ -104,7 +104,7 @@
   },
   "gut_care": {
    "since": "2026-12-19",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 10,
    "where": [
     "media"
@@ -113,8 +113,8 @@
   },
   "year_end": {
    "since": "2026-12-21",
-   "last": "2026-12-31",
-   "count": 35,
+   "last": "2027-01-01",
+   "count": 30,
    "where": [
     "media"
    ],
@@ -130,9 +130,9 @@
   },
   "sleep_food": {
    "name": "睡眠・GABA",
-   "last": "2026-12-31",
+   "last": "2027-01-01",
    "count": 2,
-   "days": 10
+   "days": 11
   }
  },
  "media": {
@@ -212,12 +212,14 @@
   },
   "year_end": {
    "allabout_health": "2026-12-30",
-   "croissant": "2026-12-17",
    "eiyo": "2026-12-30",
    "esse": "2026-12-30",
    "fytte": "2026-12-23",
    "orangepage": "2026-12-31",
    "shokuhin": "2026-12-28"
+  },
+  "spring_veg": {
+   "shokuhin": "2026-12-31"
   },
   "summer_veg": {
    "esse": "2026-12-23",
@@ -255,11 +257,11 @@
   },
   "daily": {
    "ok": true,
-   "items": 20
+   "items": 36
   },
   "maff": {
    "ok": true,
-   "items": 32
+   "items": 31
   },
   "caa": {
    "ok": true,
@@ -267,7 +269,7 @@
   },
   "mhlw": {
    "ok": true,
-   "items": 103
+   "items": 87
   },
   "govonline": {
    "ok": true,
@@ -279,7 +281,7 @@
   },
   "croissant": {
    "ok": true,
-   "items": 27
+   "items": 31
   },
   "orangepage": {
    "ok": true,
